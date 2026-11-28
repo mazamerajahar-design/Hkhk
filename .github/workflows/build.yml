@@ -13,6 +13,7 @@ jobs:
         run: |
           sed -i '/androidx.core/d' MegaAuto/app/build.gradle.kts
           echo "android.useAndroidX=true" > MegaAuto/gradle.properties
+          sed -i 's/android.text.Normalizer/java.text.Normalizer/' MegaAuto/app/src/main/java/com/example/megaauto/UssdAccessibilityService.kt
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
